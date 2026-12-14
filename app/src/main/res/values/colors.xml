@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="purple_dark">#4C1D95</color>
+    <color name="purple">#7C3AED</color>
+    <color name="purple_light">#EDE9FE</color>
+    <color name="background">#F5F3FF</color>
+    <color name="card">#FFFFFF</color>
+    <color name="text">#1E1B2E</color>
+    <color name="text_soft">#6B6780</color>
+    <color name="safe">#22C55E</color>
+    <color name="warning">#F59E0B</color>
+    <color name="danger">#EF4444</color>
+</resources>

@@ -1,0 +1,54 @@
+[
+    {
+        "merged": "com.pranith.spendwise.app-debug-3:/drawable_button.xml.flat",
+        "source": "com.pranith.spendwise.app-main-5:/drawable/button.xml"
+    },
+    {
+        "merged": "com.pranith.spendwise.app-debug-3:/drawable_circle.xml.flat",
+        "source": "com.pranith.spendwise.app-main-5:/drawable/circle.xml"
+    },
+    {
+        "merged": "com.pranith.spendwise.app-debug-3:/drawable_pill.xml.flat",
+        "source": "com.pranith.spendwise.app-main-5:/drawable/pill.xml"
+    },
+    {
+        "merged": "com.pranith.spendwise.app-debug-3:/layout_activity_add.xml.flat",
+        "source": "com.pranith.spendwise.app-main-5:/layout/activity_add.xml"
+    },
+    {
+        "merged": "com.pranith.spendwise.app-debug-3:/drawable_button_light.xml.flat",
+        "source": "com.pranith.spendwise.app-main-5:/drawable/button_light.xml"
+    },
+    {
+        "merged": "com.pranith.spendwise.app-debug-3:/drawable_card.xml.flat",
+        "source": "com.pranith.spendwise.app-main-5:/drawable/card.xml"
+    },
+    {
+        "merged": "com.pranith.spendwise.app-debug-3:/mipmap-anydpi-v26_ic_launcher.xml.flat",
+        "source": "com.pranith.spendwise.app-main-5:/mipmap-anydpi-v26/ic_launcher.xml"
+    },
+    {
+        "merged": "com.pranith.spendwise.app-debug-3:/layout_activity_insights.xml.flat",
+        "source": "com.pranith.spendwise.app-main-5:/layout/activity_insights.xml"
+    },
+    {
+        "merged": "com.pranith.spendwise.app-debug-3:/layout_activity_main.xml.flat",
+        "source": "com.pranith.spendwise.app-main-5:/layout/activity_main.xml"
+    },
+    {
+        "merged": "com.pranith.spendwise.app-debug-3:/layout_item_category.xml.flat",
+        "source": "com.pranith.spendwise.app-main-5:/layout/item_category.xml"
+    },
+    {
+        "merged": "com.pranith.spendwise.app-debug-3:/drawable_header.xml.flat",
+        "source": "com.pranith.spendwise.app-main-5:/drawable/header.xml"
+    },
+    {
+        "merged": "com.pranith.spendwise.app-debug-3:/drawable_ic_rupee.xml.flat",
+        "source": "com.pranith.spendwise.app-main-5:/drawable/ic_rupee.xml"
+    },
+    {
+        "merged": "com.pranith.spendwise.app-debug-3:/layout_item_expense.xml.flat",
+        "source": "com.pranith.spendwise.app-main-5:/layout/item_expense.xml"
+    }
+]
