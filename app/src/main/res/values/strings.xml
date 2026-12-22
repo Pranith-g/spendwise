@@ -22,4 +22,20 @@
     <string name="biggest">Biggest category</string>
     <string name="estimate">Estimated month total</string>
     <string name="add">Add</string>
+    <string name="import_btn">Import</string>
+    <string name="import_menu">Import UPI screenshot</string>
+    <string name="import_share_label">Save to SpendWise</string>
+    <string name="import_title">Import UPI</string>
+    <string name="import_subtitle">Check items, categories and duplicates before saving</string>
+    <string name="scanning">Reading screenshot…</string>
+    <string name="raw_text">OCR text</string>
+    <string name="add_images">+ Images</string>
+    <string name="select_all">Select all</string>
+    <string name="select_none">Clear</string>
+    <string name="import_empty_title">Upload a UPI screenshot</string>
+    <string name="import_empty_hint">Works with PhonePe, Google Pay, Paytm and BHIM history or payment receipts.\nYou can also tap Share → Save to SpendWise right after paying.</string>
+    <string name="pick_screenshot">Choose screenshot(s)</string>
+    <string name="add_manually">Add manually instead</string>
+    <string name="save_selected">Save selected</string>
+    <string name="edit">Edit</string>
 </resources>

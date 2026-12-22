@@ -22,9 +22,14 @@ public class InsightsActivity extends Activity {
         Ui.fitSystemBars(findViewById(R.id.root), findViewById(R.id.header));
         findViewById(R.id.backButton).setOnClickListener(v -> finish());
 
+        Calendar now = Calendar.getInstance();
+        int year = getIntent().getIntExtra(ImportExpensesActivity.EXTRA_YEAR, now.get(Calendar.YEAR));
+        int month = getIntent().getIntExtra(ImportExpensesActivity.EXTRA_MONTH, now.get(Calendar.MONTH));
+        boolean isCurrent = Ui.isCurrentMonth(year, month);
+
         List<Expense> expenses;
         try (ExpenseDatabase database = new ExpenseDatabase(this)) {
-            expenses = Ui.thisMonth(database);
+            expenses = Ui.forMonth(database, year, month);
         }
         double total = ExpenseStats.total(expenses);
         Map<String, Double> totals = ExpenseStats.totalsByCategory(expenses);
@@ -65,7 +70,20 @@ public class InsightsActivity extends Activity {
 
         double budget = getSharedPreferences(MainActivity.PREFS, MODE_PRIVATE)
                 .getFloat(MainActivity.KEY_BUDGET, 0);
-        Calendar now = Calendar.getInstance();
+        if (!isCurrent) {
+            ((TextView) findViewById(R.id.estimateLabel))
+                    .setText(Ui.monthLabel(year, month) + " total");
+            estimate.setText(Ui.money(Math.round(total)));
+            if (budget <= 0) {
+                advice.setText("Total spent in " + Ui.monthLabel(year, month) + ".");
+            } else if (total > budget) {
+                advice.setText("Exceeded budget in " + Ui.monthLabel(year, month)
+                        + " by " + Ui.money(Math.round(total - budget)) + ".");
+            } else {
+                advice.setText("Stayed within budget in " + Ui.monthLabel(year, month) + ".");
+            }
+            return;
+        }
         double monthEnd = new BudgetManager(budget, total).getMonthEndEstimate(
                 now.get(Calendar.DAY_OF_MONTH), now.getActualMaximum(Calendar.DAY_OF_MONTH));
         estimate.setText(Ui.money(Math.round(monthEnd)));

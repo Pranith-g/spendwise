@@ -22,15 +22,23 @@ import java.util.List;
 public class MainActivity extends Activity {
     static final String PREFS = "spendwise";
     static final String KEY_BUDGET = "budget";
+    private static final int IMPORT_REQUEST = 201;
 
     private ExpenseDatabase database;
     private ExpenseAdapter adapter;
+    private int selectedYear;
+    private int selectedMonth;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
         Ui.fitSystemBars(findViewById(R.id.root), findViewById(R.id.header));
+
+        Calendar now = Calendar.getInstance();
+        selectedYear = now.get(Calendar.YEAR);
+        selectedMonth = now.get(Calendar.MONTH);
+        applyMonthFromIntent(getIntent());
 
         database = new ExpenseDatabase(this);
         adapter = new ExpenseAdapter(this);
@@ -42,17 +50,34 @@ public class MainActivity extends Activity {
             return true;
         });
 
+        findViewById(R.id.prevMonthButton).setOnClickListener(v -> shiftMonth(-1));
+        findViewById(R.id.nextMonthButton).setOnClickListener(v -> shiftMonth(1));
+        findViewById(R.id.monthLabel).setOnClickListener(v -> {
+            Calendar today = Calendar.getInstance();
+            selectedYear = today.get(Calendar.YEAR);
+            selectedMonth = today.get(Calendar.MONTH);
+            refresh();
+        });
+
         findViewById(R.id.addButton).setOnClickListener(v ->
                 startActivity(new Intent(this, AddExpenseActivity.class)));
-        findViewById(R.id.insightsButton).setOnClickListener(v ->
-                startActivity(new Intent(this, InsightsActivity.class)));
+        findViewById(R.id.importButton).setOnClickListener(v -> openImport());
+        findViewById(R.id.insightsButton).setOnClickListener(v -> {
+            Intent insights = new Intent(this, InsightsActivity.class);
+            insights.putExtra(ImportExpensesActivity.EXTRA_YEAR, selectedYear);
+            insights.putExtra(ImportExpensesActivity.EXTRA_MONTH, selectedMonth);
+            startActivity(insights);
+        });
         findViewById(R.id.budgetButton).setOnClickListener(v -> askBudget());
         findViewById(R.id.moreButton).setOnClickListener(v -> {
             PopupMenu menu = new PopupMenu(this, v);
-            menu.getMenu().add(0, 1, 0, R.string.load_sample);
-            menu.getMenu().add(0, 2, 1, R.string.clear_all);
+            menu.getMenu().add(0, 3, 0, R.string.import_menu);
+            menu.getMenu().add(0, 1, 1, R.string.load_sample);
+            menu.getMenu().add(0, 2, 2, R.string.clear_all);
             menu.setOnMenuItemClickListener(item -> {
-                if (item.getItemId() == 1) {
+                if (item.getItemId() == 3) {
+                    openImport();
+                } else if (item.getItemId() == 1) {
                     loadSampleData();
                 } else {
                     confirmClearAll();
@@ -61,6 +86,53 @@ public class MainActivity extends Activity {
             });
             menu.show();
         });
+    }
+
+    @Override
+    protected void onNewIntent(Intent intent) {
+        super.onNewIntent(intent);
+        setIntent(intent);
+        applyMonthFromIntent(intent);
+    }
+
+    private void applyMonthFromIntent(Intent intent) {
+        if (intent != null && intent.hasExtra(ImportExpensesActivity.EXTRA_YEAR)
+                && intent.hasExtra(ImportExpensesActivity.EXTRA_MONTH)) {
+            selectedYear = intent.getIntExtra(ImportExpensesActivity.EXTRA_YEAR, selectedYear);
+            selectedMonth = intent.getIntExtra(ImportExpensesActivity.EXTRA_MONTH, selectedMonth);
+        }
+    }
+
+    private void openImport() {
+        Intent intent = new Intent(this, ImportExpensesActivity.class);
+        intent.putExtra(ImportExpensesActivity.EXTRA_OPEN_PICKER, true);
+        startActivityForResult(intent, IMPORT_REQUEST);
+    }
+
+    @Override
+    protected void onActivityResult(int requestCode, int resultCode, Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == IMPORT_REQUEST && resultCode == RESULT_OK && data != null) {
+            applyMonthFromIntent(data);
+            refresh();
+        }
+    }
+
+    private void shiftMonth(int delta) {
+        Calendar cal = Calendar.getInstance();
+        cal.clear();
+        cal.set(selectedYear, selectedMonth, 1);
+        cal.add(Calendar.MONTH, delta);
+
+        Calendar now = Calendar.getInstance();
+        if (cal.get(Calendar.YEAR) > now.get(Calendar.YEAR)
+                || (cal.get(Calendar.YEAR) == now.get(Calendar.YEAR)
+                && cal.get(Calendar.MONTH) > now.get(Calendar.MONTH))) {
+            return;
+        }
+        selectedYear = cal.get(Calendar.YEAR);
+        selectedMonth = cal.get(Calendar.MONTH);
+        refresh();
     }
 
     @Override
@@ -76,7 +148,12 @@ public class MainActivity extends Activity {
     }
 
     private void refresh() {
-        List<Expense> expenses = Ui.thisMonth(database);
+        boolean isCurrent = Ui.isCurrentMonth(selectedYear, selectedMonth);
+        ((TextView) findViewById(R.id.monthLabel)).setText(Ui.monthLabel(selectedYear, selectedMonth));
+        findViewById(R.id.nextMonthButton).setAlpha(isCurrent ? 0.35f : 1f);
+        findViewById(R.id.nextMonthButton).setEnabled(!isCurrent);
+
+        List<Expense> expenses = Ui.forMonth(database, selectedYear, selectedMonth);
         adapter.setExpenses(expenses);
 
         double spent = ExpenseStats.total(expenses);
@@ -110,11 +187,13 @@ public class MainActivity extends Activity {
         status.setText(manager.getPercentUsed() + "% of " + Ui.money(loadBudget()) + " used");
         if (manager.getRemaining() < 0) {
             daily.setText("Over budget by " + Ui.money(-manager.getRemaining()));
-        } else {
+        } else if (isCurrent) {
             Calendar now = Calendar.getInstance();
             double perDay = manager.getDailyAllowance(now.get(Calendar.DAY_OF_MONTH),
                     now.getActualMaximum(Calendar.DAY_OF_MONTH));
             daily.setText("You can spend " + Ui.money(Math.floor(perDay)) + " per day");
+        } else {
+            daily.setText("Under budget by " + Ui.money(manager.getRemaining()));
         }
     }
 

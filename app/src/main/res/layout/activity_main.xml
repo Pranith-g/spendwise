@@ -25,13 +25,50 @@
                 android:textSize="22sp"
                 android:textStyle="bold" />
 
-            <TextView
-                android:layout_width="wrap_content"
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
-                android:text="@string/this_month"
-                android:textColor="#DDD6FE"
-                android:textSize="13sp" />
+                android:layout_marginTop="12dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/prevMonthButton"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="‹"
+                    android:textColor="#FFFFFF"
+                    android:textSize="22sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/monthLabel"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:paddingStart="6dp"
+                    android:paddingEnd="6dp"
+                    android:text="@string/this_month"
+                    android:textColor="#DDD6FE"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/nextMonthButton"
+                    android:layout_width="32dp"
+                    android:layout_height="32dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="›"
+                    android:textColor="#FFFFFF"
+                    android:textSize="22sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
 
             <TextView
                 android:id="@+id/totalText"
@@ -74,18 +111,24 @@
                 <TextView
                     android:id="@+id/budgetButton"
                     style="@style/HeaderButton"
-                    android:text="@string/set_budget" />
+                    android:text="Budget" />
+
+                <TextView
+                    android:id="@+id/importButton"
+                    style="@style/HeaderButton"
+                    android:layout_marginStart="8dp"
+                    android:text="@string/import_btn" />
 
                 <TextView
                     android:id="@+id/insightsButton"
                     style="@style/HeaderButton"
-                    android:layout_marginStart="10dp"
+                    android:layout_marginStart="8dp"
                     android:text="@string/insights" />
 
                 <TextView
                     android:id="@+id/moreButton"
                     style="@style/HeaderButton"
-                    android:layout_marginStart="10dp"
+                    android:layout_marginStart="8dp"
                     android:text="@string/more" />
             </LinearLayout>
         </LinearLayout>

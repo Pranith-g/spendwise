@@ -6,6 +6,7 @@ import android.view.View;
 import android.view.WindowInsets;
 
 import java.text.NumberFormat;
+import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.List;
 import java.util.Locale;
@@ -24,15 +25,35 @@ final class Ui {
 
     /** All expenses of the current month. */
     static List<Expense> thisMonth(ExpenseDatabase database) {
+        Calendar now = Calendar.getInstance();
+        return forMonth(database, now.get(Calendar.YEAR), now.get(Calendar.MONTH));
+    }
+
+    /** All expenses in the given calendar month (month is 0-based, Calendar.JANUARY == 0). */
+    static List<Expense> forMonth(ExpenseDatabase database, int year, int month) {
         Calendar start = Calendar.getInstance();
-        start.set(Calendar.DAY_OF_MONTH, 1);
-        start.set(Calendar.HOUR_OF_DAY, 0);
-        start.set(Calendar.MINUTE, 0);
-        start.set(Calendar.SECOND, 0);
+        start.clear();
+        start.set(year, month, 1, 0, 0, 0);
         start.set(Calendar.MILLISECOND, 0);
         Calendar end = (Calendar) start.clone();
         end.add(Calendar.MONTH, 1);
         return database.getBetween(start.getTimeInMillis(), end.getTimeInMillis());
+    }
+
+    static String monthLabel(int year, int month) {
+        Calendar cal = Calendar.getInstance();
+        cal.clear();
+        cal.set(year, month, 1);
+        return new SimpleDateFormat("MMMM yyyy", Locale.ENGLISH).format(cal.getTime());
+    }
+
+    static boolean isCurrentMonth(int year, int month) {
+        Calendar now = Calendar.getInstance();
+        return now.get(Calendar.YEAR) == year && now.get(Calendar.MONTH) == month;
+    }
+
+    static String shortDate(long timeMillis) {
+        return new SimpleDateFormat("d MMM yyyy", Locale.ENGLISH).format(timeMillis);
     }
 
     /**
