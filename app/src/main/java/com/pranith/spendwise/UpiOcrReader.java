@@ -15,6 +15,7 @@ import com.google.mlkit.vision.common.InputImage;
 import com.google.mlkit.vision.text.Text;
 import com.google.mlkit.vision.text.TextRecognition;
 import com.google.mlkit.vision.text.TextRecognizer;
+import com.google.mlkit.vision.text.devanagari.DevanagariTextRecognizerOptions;
 import com.google.mlkit.vision.text.latin.TextRecognizerOptions;
 
 import java.io.IOException;
@@ -27,7 +28,10 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 /**
- * Runs offline ML Kit OCR on a screenshot URI and returns positioned lines.
+ * Runs offline dual ML Kit OCR on a screenshot URI and returns positioned, fused lines:
+ * 1) Latin recognizer for sharpest English merchant names (e.g. "Flipkart") and digits (e.g. "342").
+ * 2) Devanagari recognizer solely to detect/confirm the Indian Rupee symbol ("₹") and sign.
+ *
  * For tall / full-page scrolling screenshots, slices the image into overlapping vertical
  * tiles so ML Kit never downscales the width into unreadable text.
  */
@@ -38,18 +42,26 @@ public final class UpiOcrReader {
         void onError(String message);
     }
 
+    private interface DualCallback {
+        void onDone(List<UpiScreenshotParser.OcrLine> mergedLines);
+        void onError(String message);
+    }
+
     private static final int MAX_TILE_WIDTH = 1600;
     private static final float TALL_ASPECT_THRESHOLD = 2.2f;
     private static final float TILE_HEIGHT_TO_WIDTH = 1.9f;
     private static final float TILE_OVERLAP_FRACTION = 0.18f;
 
-    private final TextRecognizer recognizer;
+    private final TextRecognizer latinRecognizer;
+    private final TextRecognizer devanagariRecognizer;
     private final ExecutorService executor;
     private final Handler mainHandler;
     private volatile boolean closed = false;
 
     public UpiOcrReader() {
-        this.recognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS);
+        this.latinRecognizer = TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS);
+        this.devanagariRecognizer = TextRecognition.getClient(
+                new DevanagariTextRecognizerOptions.Builder().build());
         this.executor = Executors.newSingleThreadExecutor();
         this.mainHandler = new Handler(Looper.getMainLooper());
     }
@@ -66,7 +78,6 @@ public final class UpiOcrReader {
                 int rawW = bounds[0];
                 int rawH = bounds[1];
 
-                // If image dimensions are unknown or EXIF rotates it, fall back to direct/bitmap path.
                 if (rawW <= 0 || rawH <= 0) {
                     postFallback(appContext, imageUri, callback);
                     return;
@@ -81,7 +92,6 @@ public final class UpiOcrReader {
                 boolean isTall = dispH > dispW * TALL_ASPECT_THRESHOLD;
 
                 if (!isTall) {
-                    // Normal single-screen screenshot: decode with safe sample size and read once.
                     int sample = computeSampleSize(rawW, MAX_TILE_WIDTH);
                     Bitmap bitmap = decodeBitmap(appContext, imageUri, sample, orientation);
                     if (bitmap == null) {
@@ -92,7 +102,6 @@ public final class UpiOcrReader {
                     return;
                 }
 
-                // Tall scrolling / full-page screenshot: decode into overlapping vertical strips.
                 List<TileSpec> tiles = buildTiles(rawW, rawH, orientation);
                 if (tiles.isEmpty()) {
                     postFallback(appContext, imageUri, callback);
@@ -107,22 +116,73 @@ public final class UpiOcrReader {
         });
     }
 
+    private void runDualRecognizers(InputImage image, int yOffset, float coordScale,
+                                    Runnable onFinished, DualCallback callback) {
+        if (closed) {
+            onFinished.run();
+            return;
+        }
+        final List<UpiScreenshotParser.OcrLine> latinOut = new ArrayList<>();
+        final List<UpiScreenshotParser.OcrLine> devOut = new ArrayList<>();
+        final int[] remaining = {2};
+        final String[] lastError = {null};
+
+        Runnable completeOne = () -> {
+            remaining[0]--;
+            if (remaining[0] > 0) {
+                return;
+            }
+            onFinished.run();
+            if (closed) {
+                return;
+            }
+            if (latinOut.isEmpty() && devOut.isEmpty() && lastError[0] != null) {
+                callback.onError("Could not read text: " + lastError[0]);
+                return;
+            }
+            callback.onDone(DualOcrMerger.merge(latinOut, devOut));
+        };
+
+        latinRecognizer.process(image)
+                .addOnSuccessListener(result -> {
+                    latinOut.addAll(extractLines(result, yOffset, coordScale));
+                    completeOne.run();
+                })
+                .addOnFailureListener(e -> {
+                    lastError[0] = e.getMessage();
+                    completeOne.run();
+                });
+
+        devanagariRecognizer.process(image)
+                .addOnSuccessListener(result -> {
+                    devOut.addAll(extractLines(result, yOffset, coordScale));
+                    completeOne.run();
+                })
+                .addOnFailureListener(e -> {
+                    if (lastError[0] == null) {
+                        lastError[0] = e.getMessage();
+                    }
+                    completeOne.run();
+                });
+    }
+
     private void processSingleBitmap(Bitmap bitmap, Callback callback) {
         if (closed) {
             recycleQuietly(bitmap);
             return;
         }
         InputImage image = InputImage.fromBitmap(bitmap, 0);
-        recognizer.process(image)
-                .addOnSuccessListener(result -> {
-                    recycleQuietly(bitmap);
-                    List<UpiScreenshotParser.OcrLine> lines = extractLines(result, 0, 1f);
-                    callback.onSuccess(lines, result.getText());
-                })
-                .addOnFailureListener(e -> {
-                    recycleQuietly(bitmap);
-                    callback.onError("Could not read text: " + e.getMessage());
-                });
+        runDualRecognizers(image, 0, 1f, () -> recycleQuietly(bitmap), new DualCallback() {
+            @Override
+            public void onDone(List<UpiScreenshotParser.OcrLine> mergedLines) {
+                callback.onSuccess(mergedLines, buildReadingOrderText(mergedLines));
+            }
+
+            @Override
+            public void onError(String message) {
+                callback.onError(message);
+            }
+        });
     }
 
     private void processTileAt(Context context, Uri uri, List<TileSpec> tiles, int index,
@@ -144,7 +204,6 @@ public final class UpiOcrReader {
             }
             Bitmap slice = decodeTile(context, uri, tile, orientation);
             if (slice == null) {
-                // If region decoder failed on the first tile, fall back to full InputImage.
                 if (index == 0) {
                     postFallback(context, uri, callback);
                 } else {
@@ -159,17 +218,21 @@ public final class UpiOcrReader {
                     return;
                 }
                 InputImage input = InputImage.fromBitmap(slice, 0);
-                recognizer.process(input)
-                        .addOnSuccessListener(result -> {
-                            recycleQuietly(slice);
-                            collected.addAll(extractLines(result, tile.outputTop, tile.coordScale));
-                            processTileAt(context, uri, tiles, index + 1,
-                                    collected, orientation, callback);
-                        })
-                        .addOnFailureListener(e -> {
-                            recycleQuietly(slice);
-                            processTileAt(context, uri, tiles, index + 1,
-                                    collected, orientation, callback);
+                runDualRecognizers(input, tile.outputTop, tile.coordScale,
+                        () -> recycleQuietly(slice),
+                        new DualCallback() {
+                            @Override
+                            public void onDone(List<UpiScreenshotParser.OcrLine> mergedLines) {
+                                collected.addAll(mergedLines);
+                                processTileAt(context, uri, tiles, index + 1,
+                                        collected, orientation, callback);
+                            }
+
+                            @Override
+                            public void onError(String message) {
+                                processTileAt(context, uri, tiles, index + 1,
+                                        collected, orientation, callback);
+                            }
                         });
             });
         });
@@ -187,11 +250,18 @@ public final class UpiOcrReader {
                 callback.onError("Could not open image: " + e.getMessage());
                 return;
             }
-            recognizer.process(image)
-                    .addOnSuccessListener(result ->
-                            callback.onSuccess(extractLines(result, 0, 1f), result.getText()))
-                    .addOnFailureListener(e ->
-                            callback.onError("Could not read text: " + e.getMessage()));
+            runDualRecognizers(image, 0, 1f, () -> {
+            }, new DualCallback() {
+                @Override
+                public void onDone(List<UpiScreenshotParser.OcrLine> mergedLines) {
+                    callback.onSuccess(mergedLines, buildReadingOrderText(mergedLines));
+                }
+
+                @Override
+                public void onError(String message) {
+                    callback.onError(message);
+                }
+            });
         });
     }
 
@@ -206,7 +276,7 @@ public final class UpiOcrReader {
                 int right = box != null ? Math.round(box.right * coordScale) : 0;
                 int bottom = (box != null ? Math.round(box.bottom * coordScale) : 20) + yOffset;
                 lines.add(new UpiScreenshotParser.OcrLine(
-                        line.getText(), left, top, right, bottom));
+                        DualOcrMerger.normalizeRupee(line.getText()), left, top, right, bottom));
             }
         }
         return lines;
@@ -231,7 +301,6 @@ public final class UpiOcrReader {
                 float dy = Math.abs(candidate.centerY() - prev.centerY());
                 int minH = Math.min(candidate.height(), prev.height());
                 if (dy > Math.max(24f, minH * 0.9f)) {
-                    // Since sorted by centerY, earlier items are even further away.
                     if (candidate.centerY() - prev.centerY() > Math.max(60f, minH * 2f)) {
                         break;
                     }
@@ -244,13 +313,16 @@ public final class UpiOcrReader {
                 }
                 String normPrev = normalize(prev.text);
                 if (!normCand.isEmpty() && normCand.equals(normPrev)) {
+                    // Prefer whichever overlapping copy carries the ₹ symbol if one dropped it.
+                    if (!prev.text.contains("₹") && candidate.text.contains("₹")) {
+                        result.set(i, candidate);
+                    }
                     duplicate = true;
                     break;
                 }
                 if (!normCand.isEmpty() && !normPrev.isEmpty()
                         && normCand.length() >= 4 && normPrev.length() >= 4
                         && (normCand.contains(normPrev) || normPrev.contains(normCand))) {
-                    // Keep the fuller text if one strip clipped an edge character.
                     if (candidate.text.length() > prev.text.length()) {
                         result.set(i, candidate);
                     }
@@ -283,7 +355,6 @@ public final class UpiOcrReader {
 
     private static List<TileSpec> buildTiles(int rawW, int rawH, int orientation) {
         List<TileSpec> tiles = new ArrayList<>();
-        // Region decoding works in raw pixel space; only use vertical tiles when unrotated or flipped.
         boolean verticalRaw = orientation == ExifInterface.ORIENTATION_NORMAL
                 || orientation == ExifInterface.ORIENTATION_UNDEFINED
                 || orientation == ExifInterface.ORIENTATION_ROTATE_180;
@@ -299,7 +370,6 @@ public final class UpiOcrReader {
         while (y < rawH) {
             int bottom = Math.min(rawH, y + tileH);
             Rect rect = new Rect(0, y, rawW, bottom);
-            // Map tile coordinates back to a consistent logical space (sample-scaled).
             int outputTop = orientation == ExifInterface.ORIENTATION_ROTATE_180
                     ? (rawH - bottom) / sample : y / sample;
             tiles.add(new TileSpec(rect, sample, outputTop, 1f));
@@ -428,7 +498,8 @@ public final class UpiOcrReader {
     public void close() {
         closed = true;
         executor.shutdownNow();
-        recognizer.close();
+        latinRecognizer.close();
+        devanagariRecognizer.close();
     }
 
     private static final class TileSpec {

@@ -255,6 +255,95 @@ public class LogicTest {
         check("mixed navi row 2", 350.0, mixed.get(1).getAmount());
         check("mixed navi row 3", 60.0, mixed.get(2).getAmount());
 
+        // Regression 9: Devanagari OCR rupee glyphs (र, रु., ₨, Devanagari digits ₹२००)
+        String devanagariHistory = "Paid to Swiggy   र200\n"
+                + "20 Dec 2026\n"
+                + "Paid to Zomato   रु. 1,250.50\n"
+                + "19 Dec 2026\n"
+                + "Paid to Metro   ₨60\n"
+                + "18 Dec 2026\n"
+                + "Paid to Chai   ₹२००\n"
+                + "17 Dec 2026\n"
+                + "Paid to Uber   -₹180\n";
+        List<ParsedExpense> dev = upi.parseText(devanagariHistory, refTime);
+        check("devanagari count", 5, dev.size());
+        check("र200 -> 200", 200.0, dev.get(0).getAmount());
+        check("रु. 1,250.50 -> 1250.5", 1250.5, dev.get(1).getAmount());
+        check("₨60 -> 60", 60.0, dev.get(2).getAmount());
+        check("₹२०० -> 200", 200.0, dev.get(3).getAmount());
+        check("-₹180 -> 180", 180.0, dev.get(4).getAmount());
+
+        // Regression 10: Real high-value amounts starting with 7 are NOT corrupted
+        List<ParsedExpense> realSeven = upi.parseText("Paid to Landlord  ₹7,200\nPaid to Laptop Store  ₹72,000", refTime);
+        check("real 7xxx count", 2, realSeven.size());
+        check("real ₹7,200 stays 7200", 7200.0, realSeven.get(0).getAmount());
+        check("real ₹72,000 stays 72000", 72000.0, realSeven.get(1).getAmount());
+
+        // Regression 11: Detached 7 before various Navi amounts (e.g. "7 200", "7 1,200", "7 50.00")
+        String detachedSeven = "Swiggy   7 200\n"
+                + "20 Dec 2026\n"
+                + "Blinkit   7 1,200\n"
+                + "19 Dec 2026\n"
+                + "Auto   7 50.00\n";
+        List<ParsedExpense> d7 = upi.parseText(detachedSeven, refTime);
+        check("detached 7 count", 3, d7.size());
+        check("detached 7 200 -> 200", 200.0, d7.get(0).getAmount());
+        check("detached 7 1,200 -> 1200", 1200.0, d7.get(1).getAmount());
+        check("detached 7 50.00 -> 50", 50.0, d7.get(2).getAmount());
+
+        // Regression 12: Dual ML Kit OCR merger (Latin letters/digits + Devanagari ₹ confirmation)
+        List<UpiScreenshotParser.OcrLine> dualLatin = Arrays.asList(
+                new UpiScreenshotParser.OcrLine("Paid to Flipkart", 40, 120, 340, 156),
+                new UpiScreenshotParser.OcrLine("7342", 540, 122, 680, 156),
+                new UpiScreenshotParser.OcrLine("20 Dec 2026", 40, 164, 240, 190),
+                new UpiScreenshotParser.OcrLine("Paid to Swiggy", 40, 240, 310, 276),
+                new UpiScreenshotParser.OcrLine("7200", 540, 242, 680, 276),
+                new UpiScreenshotParser.OcrLine("19 Dec 2026", 40, 284, 240, 310),
+                new UpiScreenshotParser.OcrLine("Amazon", 40, 360, 220, 396),
+                new UpiScreenshotParser.OcrLine("71,250.50", 490, 362, 680, 396),
+                new UpiScreenshotParser.OcrLine("18 Dec 2026", 40, 404, 240, 430),
+                new UpiScreenshotParser.OcrLine("Landlord", 40, 480, 240, 516),
+                new UpiScreenshotParser.OcrLine("77,200", 520, 482, 680, 516),
+                new UpiScreenshotParser.OcrLine("17 Dec 2026", 40, 524, 240, 550),
+                new UpiScreenshotParser.OcrLine("Auto", 40, 600, 160, 636),
+                new UpiScreenshotParser.OcrLine("7", 560, 602, 588, 636),
+                new UpiScreenshotParser.OcrLine("60", 594, 602, 680, 636),
+                new UpiScreenshotParser.OcrLine("16 Dec 2026", 40, 644, 240, 670),
+                new UpiScreenshotParser.OcrLine("Rahul", 40, 720, 180, 756),
+                new UpiScreenshotParser.OcrLine("500", 570, 722, 680, 756)
+        );
+        List<UpiScreenshotParser.OcrLine> dualDev = Arrays.asList(
+                new UpiScreenshotParser.OcrLine("Paid to BMTC", 40, 120, 340, 156),
+                new UpiScreenshotParser.OcrLine("₹349", 540, 122, 680, 156),
+                new UpiScreenshotParser.OcrLine("₹200", 540, 242, 680, 276),
+                new UpiScreenshotParser.OcrLine("र1,250.50", 490, 362, 680, 396),
+                new UpiScreenshotParser.OcrLine("₹7,200", 520, 482, 680, 516),
+                new UpiScreenshotParser.OcrLine("₹60", 560, 602, 680, 636),
+                new UpiScreenshotParser.OcrLine("+₹500", 550, 722, 680, 756),
+                new UpiScreenshotParser.OcrLine("₹95", 560, 842, 680, 876) // missed completely by Latin
+        );
+        List<UpiScreenshotParser.OcrLine> merged = DualOcrMerger.merge(dualLatin, dualDev);
+        List<ParsedExpense> dualParsed = upi.parseLines(merged, refTime);
+        check("dual merge count (includes Latin-missed row)", 7, dualParsed.size());
+        check("dual keeps Flipkart (not BMTC)", "Flipkart", dualParsed.get(0).getNote());
+        check("dual keeps 342 (fixes 7342 & avoids 349)", 342.0, dualParsed.get(0).getAmount());
+        check("dual fixes 7200 -> 200", 200.0, dualParsed.get(1).getAmount());
+        check("dual fixes 71,250.50 + र -> 1250.5", 1250.5, dualParsed.get(2).getAmount());
+        check("dual keeps real ₹7,200 (from 77,200)", 7200.0, dualParsed.get(3).getAmount());
+        check("dual fixes split 7 + 60 -> 60", 60.0, dualParsed.get(4).getAmount());
+        check("dual keeps sign +₹500 -> RECEIVED", ParsedExpense.Status.RECEIVED, dualParsed.get(5).getStatus());
+        check("dual keeps Latin-missed ₹95", 95.0, dualParsed.get(6).getAmount());
+
+        // Regression 13: Dual merger leaves already-clean Latin ₹342 untouched even if Devanagari says ₹349
+        List<UpiScreenshotParser.OcrLine> cleanLatin = Arrays.asList(
+                new UpiScreenshotParser.OcrLine("Flipkart  ₹342", 40, 100, 680, 140)
+        );
+        List<UpiScreenshotParser.OcrLine> noisyDev = Arrays.asList(
+                new UpiScreenshotParser.OcrLine("BMTC  ₹349", 40, 100, 680, 140)
+        );
+        List<UpiScreenshotParser.OcrLine> cleanMerged = DualOcrMerger.merge(cleanLatin, noisyDev);
+        check("dual preserves clean Latin ₹342", "Flipkart  ₹342", cleanMerged.get(0).text);
+
         System.out.println();
         System.out.println(passed + " passed, " + failed + " failed");
         if (failed > 0) {

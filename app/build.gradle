@@ -21,5 +21,9 @@ android {
 }
 
 dependencies {
+    // Dual on-device OCR:
+    // - Latin model: sharpest English letters (Flipkart, Swiggy) and digits (342 vs 349)
+    // - Devanagari model: native Indian Rupee symbol (₹) confirmation so Latin never turns ₹200 into 7200
     implementation 'com.google.mlkit:text-recognition:16.0.1'
+    implementation 'com.google.mlkit:text-recognition-devanagari:16.0.1'
 }

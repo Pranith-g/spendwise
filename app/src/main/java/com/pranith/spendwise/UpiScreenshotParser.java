@@ -27,7 +27,7 @@ public class UpiScreenshotParser {
         public final int bottom;
 
         public OcrLine(String text, int left, int top, int right, int bottom) {
-            this.text = text == null ? "" : text.trim();
+            this.text = text == null ? "" : normalizeOcrText(text.trim());
             this.left = left;
             this.top = top;
             this.right = right;
@@ -43,11 +43,11 @@ public class UpiScreenshotParser {
         }
     }
 
-    // Explicit currency prefix: ₹250, -₹1,200.50, Rs. 40, INR 999
+    // Explicit currency prefix: ₹250, -₹1,200.50, Rs. 40, INR 999, र200, रु 200
     // Uses word-boundary lookbehind for rs/inr so words like "Orders 5123" or "Transfers 5432" never match.
     // Requires comma groups (+) or trailing (?!\d) so 4+ digit amounts like "₹2000" are never truncated to "200".
     private static final Pattern CURRENCY_AMOUNT = Pattern.compile(
-            "(?i)([+\\-\u2212])?[\\s\\u00A0]*(?:₹|₨|(?<![A-Za-z])(?:rs\\.?|inr)(?![A-Za-z]))[\\s\\u00A0]*"
+            "(?i)([+\\-\u2212])?[\\s\\u00A0]*(?:₹|₨|रु\\.?|र|(?<![A-Za-z])(?:rs\\.?|inr)(?![A-Za-z]))[\\s\\u00A0]*"
                     + "(\\d{1,3}(?:,\\d{2,3})+(?:\\.\\d{1,2})?|\\d+(?:\\.\\d{1,2})?)(?!\\d)");
 
     // Signed amount without currency symbol (e.g. "- 150.00", "+ 500").
@@ -59,9 +59,9 @@ public class UpiScreenshotParser {
                     + "(?![\\s\\u00A0]*(?:jan|feb|mar|apr|may|jun|jul|aug|sep|sept|oct|nov|dec)\\b)",
             Pattern.CASE_INSENSITIVE);
 
-    // OCR (especially ML Kit Latin) often turns ₹ into R, F, f, t, €, £, ¥, §, ƒ, or ? before an amount.
+    // OCR often turns ₹ into र, रु, R, F, f, t, €, £, ¥, §, ƒ, or ? before an amount.
     private static final Pattern LOOSE_RUPEE_PREFIX = Pattern.compile(
-            "(?:^|[\\s\\u00A0])([+\\-\u2212])?[\\s\\u00A0]*[₹₨€£¥§ƒFfRt?][\\s\\u00A0]*"
+            "(?:^|[\\s\\u00A0])([+\\-\u2212])?[\\s\\u00A0]*[₹₨र€£¥§ƒFfRt?][\\s\\u00A0]*"
                     + "(\\d{1,3}(?:,\\d{2,3})+(?:\\.\\d{1,2})?|\\d+(?:\\.\\d{1,2})?)"
                     + "(?!\\d)(?=[\\s\\u00A0]*(?:$|(?:paid|received|sent|debited|credited|failed|pending|completed|success|successful|declined|cancelled|canceled|refund|cashback)\\b))",
             Pattern.CASE_INSENSITIVE);
@@ -76,11 +76,11 @@ public class UpiScreenshotParser {
 
     // Standalone currency symbol left on its own OCR row (e.g. big ₹ glyph slightly offset from the number)
     private static final Pattern LONE_CURRENCY_SYMBOL = Pattern.compile(
-            "(?i)^([+\\-\u2212])?[\\s\\u00A0]*(?:₹|₨|rs\\.?|inr)[\\s\\u00A0]*$");
+            "(?i)^([+\\-\u2212])?[\\s\\u00A0]*(?:₹|₨|रु\\.?|र|rs\\.?|inr)[\\s\\u00A0]*$");
 
     // Standalone number line on single payment receipt (e.g. "250", "1,200.00")
     private static final Pattern STANDALONE_NUMBER = Pattern.compile(
-            "^([+\\-\u2212])?[\\s\\u00A0]*(?:₹|₨|rs\\.?|inr)?[\\s\\u00A0]*"
+            "^([+\\-\u2212])?[\\s\\u00A0]*(?:₹|₨|रु\\.?|र|rs\\.?|inr)?[\\s\\u00A0]*"
                     + "(\\d{1,3}(?:,\\d{2,3})+(?:\\.\\d{1,2})?|\\d+(?:\\.\\d{1,2})?)[\\s\\u00A0]*$",
             Pattern.CASE_INSENSITIVE);
 
@@ -238,7 +238,7 @@ public class UpiScreenshotParser {
         }
         List<RowInfo> rowInfos = new ArrayList<>();
         for (String line : rawText.split("\\r?\\n")) {
-            String trimmed = line.trim();
+            String trimmed = normalizeOcrText(line.trim());
             if (!trimmed.isEmpty()) {
                 rowInfos.add(new RowInfo(trimmed, Collections.emptyList(), 0, 0, 0, 0, 0));
             }
@@ -875,6 +875,28 @@ public class UpiScreenshotParser {
 
     private static boolean isReasonableAmount(double val) {
         return val > 0 && val <= 10_000_000 && !Double.isNaN(val) && !Double.isInfinite(val);
+    }
+
+    private static String normalizeOcrText(String text) {
+        if (text == null || text.isEmpty()) {
+            return "";
+        }
+        StringBuilder sb = null;
+        for (int i = 0; i < text.length(); i++) {
+            char c = text.charAt(i);
+            if (c >= '\u0966' && c <= '\u096F') {
+                if (sb == null) {
+                    sb = new StringBuilder(text);
+                }
+                sb.setCharAt(i, (char) ('0' + (c - '\u0966')));
+            } else if (c == '\u20A8') { // legacy ₨
+                if (sb == null) {
+                    sb = new StringBuilder(text);
+                }
+                sb.setCharAt(i, '₹');
+            }
+        }
+        return sb != null ? sb.toString() : text;
     }
 
     private static double parsePositiveAmount(String text) {

@@ -5,8 +5,10 @@ INJECTED from D:\java_assiginment\SpendWise\app\src\main\AndroidManifest.xml:2:1
 INJECTED from D:\java_assiginment\SpendWise\app\src\main\AndroidManifest.xml:2:1-52:12
 INJECTED from D:\java_assiginment\SpendWise\app\src\main\AndroidManifest.xml:2:1-52:12
 MERGED from [com.google.mlkit:text-recognition:16.0.1] C:\Users\Pavan\.gradle\caches\9.8.2\transforms\8672caa8293e029a17e6b2109427f938\transformed\text-recognition-16.0.1\AndroidManifest.xml:2:1-7:12
+MERGED from [com.google.mlkit:text-recognition-devanagari:16.0.1] C:\Users\Pavan\.gradle\caches\9.8.2\transforms\42ed9a4f7870363fa0a6ce70bfa902ca\transformed\text-recognition-devanagari-16.0.1\AndroidManifest.xml:2:1-7:12
 MERGED from [com.google.android.gms:play-services-mlkit-text-recognition:19.0.1] C:\Users\Pavan\.gradle\caches\9.8.2\transforms\1d99dca1570e95a4fc7fa83e0eb286ae\transformed\play-services-mlkit-text-recognition-19.0.1\AndroidManifest.xml:2:1-8:12
 MERGED from [com.google.mlkit:text-recognition-bundled-common:17.0.0] C:\Users\Pavan\.gradle\caches\9.8.2\transforms\fe8c17530cb8503e0459164a3d824925\transformed\text-recognition-bundled-common-17.0.0\AndroidManifest.xml:2:1-7:12
+MERGED from [com.google.android.gms:play-services-mlkit-text-recognition-devanagari:16.0.1] C:\Users\Pavan\.gradle\caches\9.8.2\transforms\d88a5334ba7200c7a69830c39050c801\transformed\play-services-mlkit-text-recognition-devanagari-16.0.1\AndroidManifest.xml:2:1-8:12
 MERGED from [com.google.android.gms:play-services-mlkit-text-recognition-common:19.1.0] C:\Users\Pavan\.gradle\caches\9.8.2\transforms\04fba305624caf472494166bbf9fef2d\transformed\play-services-mlkit-text-recognition-common-19.1.0\AndroidManifest.xml:2:1-18:12
 MERGED from [com.google.mlkit:vision-common:17.3.0] C:\Users\Pavan\.gradle\caches\9.8.2\transforms\874e069fc524968d08f3419cd15d322d\transformed\vision-common-17.3.0\AndroidManifest.xml:2:1-18:12
 MERGED from [com.google.mlkit:common:18.11.0] C:\Users\Pavan\.gradle\caches\9.8.2\transforms\3cf95ba59324b6497e714bdf2b226e28\transformed\common-18.11.0\AndroidManifest.xml:2:1-26:12
@@ -36,6 +38,7 @@ MERGED from [com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\
 MERGED from [com.google.android.datatransport:transport-api:2.2.1] C:\Users\Pavan\.gradle\caches\9.8.2\transforms\a69ebf6f867987404e669bdefffd3bd9\transformed\transport-api-2.2.1\AndroidManifest.xml:15:1-22:12
 MERGED from [com.google.firebase:firebase-components:16.1.0] C:\Users\Pavan\.gradle\caches\9.8.2\transforms\3382a45452e50c0c304542c9d7ab97e7\transformed\firebase-components-16.1.0\AndroidManifest.xml:15:1-23:12
 MERGED from [com.google.firebase:firebase-encoders-json:17.1.0] C:\Users\Pavan\.gradle\caches\9.8.2\transforms\f1d1b0a3cac7020d6c5d7a26d1e7ba74\transformed\firebase-encoders-json-17.1.0\AndroidManifest.xml:15:1-23:12
+MERGED from [com.google.android.odml:image:1.0.0-beta1] C:\Users\Pavan\.gradle\caches\9.8.2\transforms\64c38be07a44c79934905d484ee00595\transformed\image-1.0.0-beta1\AndroidManifest.xml:2:1-9:12
 MERGED from [androidx.lifecycle:lifecycle-process:2.4.1] C:\Users\Pavan\.gradle\caches\9.8.2\transforms\b67f9299d79633a0f6ee8b9b3055f6a5\transformed\lifecycle-process-2.4.1\AndroidManifest.xml:17:1-37:12
 MERGED from [androidx.lifecycle:lifecycle-runtime:2.5.1] C:\Users\Pavan\.gradle\caches\9.8.2\transforms\3a0d6a403d72960a0202b0e06ed865d2\transformed\lifecycle-runtime-2.5.1\AndroidManifest.xml:17:1-24:12
 MERGED from [androidx.cursoradapter:cursoradapter:1.0.0] C:\Users\Pavan\.gradle\caches\9.8.2\transforms\5ffec40a630bcd84b7a5c86d166f6576\transformed\cursoradapter-1.0.0\AndroidManifest.xml:17:1-22:12
@@ -47,7 +50,6 @@ MERGED from [androidx.lifecycle:lifecycle-livedata:2.0.0] C:\Users\Pavan\.gradle
 MERGED from [androidx.lifecycle:lifecycle-livedata-core:2.5.1] C:\Users\Pavan\.gradle\caches\9.8.2\transforms\2e364dff78f04fc885ac029c494666f5\transformed\lifecycle-livedata-core-2.5.1\AndroidManifest.xml:17:1-24:12
 MERGED from [androidx.arch.core:core-runtime:2.1.0] C:\Users\Pavan\.gradle\caches\9.8.2\transforms\dd8aa2da862db48404a5d3ce3cf3bbe8\transformed\core-runtime-2.1.0\AndroidManifest.xml:17:1-24:12
 MERGED from [androidx.interpolator:interpolator:1.0.0] C:\Users\Pavan\.gradle\caches\9.8.2\transforms\3d9a3dcd244e235989a3745945f69781\transformed\interpolator-1.0.0\AndroidManifest.xml:17:1-22:12
-MERGED from [com.google.android.odml:image:1.0.0-beta1] C:\Users\Pavan\.gradle\caches\9.8.2\transforms\64c38be07a44c79934905d484ee00595\transformed\image-1.0.0-beta1\AndroidManifest.xml:2:1-9:12
 MERGED from [androidx.annotation:annotation-experimental:1.3.0] C:\Users\Pavan\.gradle\caches\9.8.2\transforms\6b44f167747b0b010b55948d9d9ed41f\transformed\annotation-experimental-1.3.0\AndroidManifest.xml:17:1-22:12
 	package
 		INJECTED from D:\java_assiginment\SpendWise\app\src\main\AndroidManifest.xml
@@ -82,12 +84,12 @@ MERGED from [com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Us
 MERGED from [com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\Pavan\.gradle\caches\9.8.2\transforms\b086aeb9a8c0b37ab6678529a3b8052e\transformed\transport-backend-cct-2.3.3\AndroidManifest.xml:28:5-36:19
 MERGED from [com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\Pavan\.gradle\caches\9.8.2\transforms\da48df3d5e1ae3be44d00a5c2496d897\transformed\transport-runtime-2.2.6\AndroidManifest.xml:25:5-39:19
 MERGED from [com.google.android.datatransport:transport-runtime:2.2.6] C:\Users\Pavan\.gradle\caches\9.8.2\transforms\da48df3d5e1ae3be44d00a5c2496d897\transformed\transport-runtime-2.2.6\AndroidManifest.xml:25:5-39:19
+MERGED from [com.google.android.odml:image:1.0.0-beta1] C:\Users\Pavan\.gradle\caches\9.8.2\transforms\64c38be07a44c79934905d484ee00595\transformed\image-1.0.0-beta1\AndroidManifest.xml:7:5-20
+MERGED from [com.google.android.odml:image:1.0.0-beta1] C:\Users\Pavan\.gradle\caches\9.8.2\transforms\64c38be07a44c79934905d484ee00595\transformed\image-1.0.0-beta1\AndroidManifest.xml:7:5-20
 MERGED from [androidx.lifecycle:lifecycle-process:2.4.1] C:\Users\Pavan\.gradle\caches\9.8.2\transforms\b67f9299d79633a0f6ee8b9b3055f6a5\transformed\lifecycle-process-2.4.1\AndroidManifest.xml:25:5-35:19
 MERGED from [androidx.lifecycle:lifecycle-process:2.4.1] C:\Users\Pavan\.gradle\caches\9.8.2\transforms\b67f9299d79633a0f6ee8b9b3055f6a5\transformed\lifecycle-process-2.4.1\AndroidManifest.xml:25:5-35:19
 MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\Pavan\.gradle\caches\9.8.2\transforms\4805de3100fb547bef5b3ffdaa17fdd6\transformed\startup-runtime-1.1.1\AndroidManifest.xml:25:5-31:19
 MERGED from [androidx.startup:startup-runtime:1.1.1] C:\Users\Pavan\.gradle\caches\9.8.2\transforms\4805de3100fb547bef5b3ffdaa17fdd6\transformed\startup-runtime-1.1.1\AndroidManifest.xml:25:5-31:19
-MERGED from [com.google.android.odml:image:1.0.0-beta1] C:\Users\Pavan\.gradle\caches\9.8.2\transforms\64c38be07a44c79934905d484ee00595\transformed\image-1.0.0-beta1\AndroidManifest.xml:7:5-20
-MERGED from [com.google.android.odml:image:1.0.0-beta1] C:\Users\Pavan\.gradle\caches\9.8.2\transforms\64c38be07a44c79934905d484ee00595\transformed\image-1.0.0-beta1\AndroidManifest.xml:7:5-20
 	android:extractNativeLibs
 		INJECTED from D:\java_assiginment\SpendWise\app\src\main\AndroidManifest.xml
 	android:appComponentFactory
@@ -172,10 +174,14 @@ INJECTED from D:\java_assiginment\SpendWise\app\src\main\AndroidManifest.xml
 INJECTED from D:\java_assiginment\SpendWise\app\src\main\AndroidManifest.xml
 MERGED from [com.google.mlkit:text-recognition:16.0.1] C:\Users\Pavan\.gradle\caches\9.8.2\transforms\8672caa8293e029a17e6b2109427f938\transformed\text-recognition-16.0.1\AndroidManifest.xml:5:5-44
 MERGED from [com.google.mlkit:text-recognition:16.0.1] C:\Users\Pavan\.gradle\caches\9.8.2\transforms\8672caa8293e029a17e6b2109427f938\transformed\text-recognition-16.0.1\AndroidManifest.xml:5:5-44
+MERGED from [com.google.mlkit:text-recognition-devanagari:16.0.1] C:\Users\Pavan\.gradle\caches\9.8.2\transforms\42ed9a4f7870363fa0a6ce70bfa902ca\transformed\text-recognition-devanagari-16.0.1\AndroidManifest.xml:5:5-44
+MERGED from [com.google.mlkit:text-recognition-devanagari:16.0.1] C:\Users\Pavan\.gradle\caches\9.8.2\transforms\42ed9a4f7870363fa0a6ce70bfa902ca\transformed\text-recognition-devanagari-16.0.1\AndroidManifest.xml:5:5-44
 MERGED from [com.google.android.gms:play-services-mlkit-text-recognition:19.0.1] C:\Users\Pavan\.gradle\caches\9.8.2\transforms\1d99dca1570e95a4fc7fa83e0eb286ae\transformed\play-services-mlkit-text-recognition-19.0.1\AndroidManifest.xml:6:5-44
 MERGED from [com.google.android.gms:play-services-mlkit-text-recognition:19.0.1] C:\Users\Pavan\.gradle\caches\9.8.2\transforms\1d99dca1570e95a4fc7fa83e0eb286ae\transformed\play-services-mlkit-text-recognition-19.0.1\AndroidManifest.xml:6:5-44
 MERGED from [com.google.mlkit:text-recognition-bundled-common:17.0.0] C:\Users\Pavan\.gradle\caches\9.8.2\transforms\fe8c17530cb8503e0459164a3d824925\transformed\text-recognition-bundled-common-17.0.0\AndroidManifest.xml:5:5-44
 MERGED from [com.google.mlkit:text-recognition-bundled-common:17.0.0] C:\Users\Pavan\.gradle\caches\9.8.2\transforms\fe8c17530cb8503e0459164a3d824925\transformed\text-recognition-bundled-common-17.0.0\AndroidManifest.xml:5:5-44
+MERGED from [com.google.android.gms:play-services-mlkit-text-recognition-devanagari:16.0.1] C:\Users\Pavan\.gradle\caches\9.8.2\transforms\d88a5334ba7200c7a69830c39050c801\transformed\play-services-mlkit-text-recognition-devanagari-16.0.1\AndroidManifest.xml:6:5-44
+MERGED from [com.google.android.gms:play-services-mlkit-text-recognition-devanagari:16.0.1] C:\Users\Pavan\.gradle\caches\9.8.2\transforms\d88a5334ba7200c7a69830c39050c801\transformed\play-services-mlkit-text-recognition-devanagari-16.0.1\AndroidManifest.xml:6:5-44
 MERGED from [com.google.android.gms:play-services-mlkit-text-recognition-common:19.1.0] C:\Users\Pavan\.gradle\caches\9.8.2\transforms\04fba305624caf472494166bbf9fef2d\transformed\play-services-mlkit-text-recognition-common-19.1.0\AndroidManifest.xml:6:5-44
 MERGED from [com.google.android.gms:play-services-mlkit-text-recognition-common:19.1.0] C:\Users\Pavan\.gradle\caches\9.8.2\transforms\04fba305624caf472494166bbf9fef2d\transformed\play-services-mlkit-text-recognition-common-19.1.0\AndroidManifest.xml:6:5-44
 MERGED from [com.google.mlkit:vision-common:17.3.0] C:\Users\Pavan\.gradle\caches\9.8.2\transforms\874e069fc524968d08f3419cd15d322d\transformed\vision-common-17.3.0\AndroidManifest.xml:6:5-44
@@ -234,6 +240,8 @@ MERGED from [com.google.firebase:firebase-components:16.1.0] C:\Users\Pavan\.gra
 MERGED from [com.google.firebase:firebase-components:16.1.0] C:\Users\Pavan\.gradle\caches\9.8.2\transforms\3382a45452e50c0c304542c9d7ab97e7\transformed\firebase-components-16.1.0\AndroidManifest.xml:19:5-21:41
 MERGED from [com.google.firebase:firebase-encoders-json:17.1.0] C:\Users\Pavan\.gradle\caches\9.8.2\transforms\f1d1b0a3cac7020d6c5d7a26d1e7ba74\transformed\firebase-encoders-json-17.1.0\AndroidManifest.xml:19:5-21:41
 MERGED from [com.google.firebase:firebase-encoders-json:17.1.0] C:\Users\Pavan\.gradle\caches\9.8.2\transforms\f1d1b0a3cac7020d6c5d7a26d1e7ba74\transformed\firebase-encoders-json-17.1.0\AndroidManifest.xml:19:5-21:41
+MERGED from [com.google.android.odml:image:1.0.0-beta1] C:\Users\Pavan\.gradle\caches\9.8.2\transforms\64c38be07a44c79934905d484ee00595\transformed\image-1.0.0-beta1\AndroidManifest.xml:5:5-44
+MERGED from [com.google.android.odml:image:1.0.0-beta1] C:\Users\Pavan\.gradle\caches\9.8.2\transforms\64c38be07a44c79934905d484ee00595\transformed\image-1.0.0-beta1\AndroidManifest.xml:5:5-44
 MERGED from [androidx.lifecycle:lifecycle-process:2.4.1] C:\Users\Pavan\.gradle\caches\9.8.2\transforms\b67f9299d79633a0f6ee8b9b3055f6a5\transformed\lifecycle-process-2.4.1\AndroidManifest.xml:21:5-23:41
 MERGED from [androidx.lifecycle:lifecycle-process:2.4.1] C:\Users\Pavan\.gradle\caches\9.8.2\transforms\b67f9299d79633a0f6ee8b9b3055f6a5\transformed\lifecycle-process-2.4.1\AndroidManifest.xml:21:5-23:41
 MERGED from [androidx.lifecycle:lifecycle-runtime:2.5.1] C:\Users\Pavan\.gradle\caches\9.8.2\transforms\3a0d6a403d72960a0202b0e06ed865d2\transformed\lifecycle-runtime-2.5.1\AndroidManifest.xml:20:5-22:41
@@ -256,8 +264,6 @@ MERGED from [androidx.arch.core:core-runtime:2.1.0] C:\Users\Pavan\.gradle\cache
 MERGED from [androidx.arch.core:core-runtime:2.1.0] C:\Users\Pavan\.gradle\caches\9.8.2\transforms\dd8aa2da862db48404a5d3ce3cf3bbe8\transformed\core-runtime-2.1.0\AndroidManifest.xml:20:5-22:41
 MERGED from [androidx.interpolator:interpolator:1.0.0] C:\Users\Pavan\.gradle\caches\9.8.2\transforms\3d9a3dcd244e235989a3745945f69781\transformed\interpolator-1.0.0\AndroidManifest.xml:20:5-44
 MERGED from [androidx.interpolator:interpolator:1.0.0] C:\Users\Pavan\.gradle\caches\9.8.2\transforms\3d9a3dcd244e235989a3745945f69781\transformed\interpolator-1.0.0\AndroidManifest.xml:20:5-44
-MERGED from [com.google.android.odml:image:1.0.0-beta1] C:\Users\Pavan\.gradle\caches\9.8.2\transforms\64c38be07a44c79934905d484ee00595\transformed\image-1.0.0-beta1\AndroidManifest.xml:5:5-44
-MERGED from [com.google.android.odml:image:1.0.0-beta1] C:\Users\Pavan\.gradle\caches\9.8.2\transforms\64c38be07a44c79934905d484ee00595\transformed\image-1.0.0-beta1\AndroidManifest.xml:5:5-44
 MERGED from [androidx.annotation:annotation-experimental:1.3.0] C:\Users\Pavan\.gradle\caches\9.8.2\transforms\6b44f167747b0b010b55948d9d9ed41f\transformed\annotation-experimental-1.3.0\AndroidManifest.xml:20:5-44
 MERGED from [androidx.annotation:annotation-experimental:1.3.0] C:\Users\Pavan\.gradle\caches\9.8.2\transforms\6b44f167747b0b010b55948d9d9ed41f\transformed\annotation-experimental-1.3.0\AndroidManifest.xml:20:5-44
 	android:targetSdkVersion
