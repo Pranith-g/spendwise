@@ -1,8 +1,8 @@
-com.pranith.spendwise.app-pngs-0 D:\java assiginment\SpendWise\app\build\generated\res\pngs\debug
-com.pranith.spendwise.app-updated_navigation_xml-1 D:\java assiginment\SpendWise\app\build\generated\updated_navigation_xml\debug
-com.pranith.spendwise.app-packageDebugResources-2 D:\java assiginment\SpendWise\app\build\intermediates\incremental\debug\packageDebugResources\merged.dir
-com.pranith.spendwise.app-packageDebugResources-3 D:\java assiginment\SpendWise\app\build\intermediates\incremental\debug\packageDebugResources\stripped.dir
-com.pranith.spendwise.app-debug-4 D:\java assiginment\SpendWise\app\build\intermediates\merged_res\debug\mergeDebugResources
-com.pranith.spendwise.app-debug-5 D:\java assiginment\SpendWise\app\src\debug\res
-com.pranith.spendwise.app-main-6 D:\java assiginment\SpendWise\app\src\main\res
+com.pranith.spendwise.app-pngs-0 D:\java_assiginment\SpendWise\app\build\generated\res\pngs\debug
+com.pranith.spendwise.app-updated_navigation_xml-1 D:\java_assiginment\SpendWise\app\build\generated\updated_navigation_xml\debug
+com.pranith.spendwise.app-packageDebugResources-2 D:\java_assiginment\SpendWise\app\build\intermediates\incremental\debug\packageDebugResources\merged.dir
+com.pranith.spendwise.app-packageDebugResources-3 D:\java_assiginment\SpendWise\app\build\intermediates\incremental\debug\packageDebugResources\stripped.dir
+com.pranith.spendwise.app-debug-4 D:\java_assiginment\SpendWise\app\build\intermediates\merged_res\debug\mergeDebugResources
+com.pranith.spendwise.app-debug-5 D:\java_assiginment\SpendWise\app\src\debug\res
+com.pranith.spendwise.app-main-6 D:\java_assiginment\SpendWise\app\src\main\res
 gradleHome-0 C:\Users\Pavan\.gradle

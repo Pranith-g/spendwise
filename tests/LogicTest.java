@@ -149,6 +149,112 @@ public class LogicTest {
         check("gpay row 2 amount", 299.0, gpay.get(1).getAmount());
         check("gpay row 2 category", "Bills", gpay.get(1).getCategory());
 
+        // Regression 1: Navi-style history where ML Kit Latin dropped ₹ completely on every row
+        List<UpiScreenshotParser.OcrLine> naviDroppedRupee = Arrays.asList(
+                new UpiScreenshotParser.OcrLine("Navi UPI", 40, 40, 260, 80),
+                new UpiScreenshotParser.OcrLine("December 2026  ₹5,432", 40, 100, 680, 136),
+                new UpiScreenshotParser.OcrLine("Flat ₹50 cashback on next order", 40, 150, 560, 182),
+                new UpiScreenshotParser.OcrLine("Paid to Swiggy", 40, 220, 310, 256),
+                new UpiScreenshotParser.OcrLine("200", 570, 222, 680, 256),
+                new UpiScreenshotParser.OcrLine("20 Dec 2026, 4:32 PM", 40, 264, 380, 290),
+                new UpiScreenshotParser.OcrLine("Chai Point", 40, 340, 240, 376),
+                new UpiScreenshotParser.OcrLine("50", 600, 342, 680, 376),
+                new UpiScreenshotParser.OcrLine("19 Dec 2026", 40, 384, 240, 410),
+                new UpiScreenshotParser.OcrLine("Amazon Shopping", 40, 460, 340, 496),
+                new UpiScreenshotParser.OcrLine("1,250.50", 520, 462, 680, 496),
+                new UpiScreenshotParser.OcrLine("18 Dec 2026", 40, 504, 240, 530)
+        );
+        List<ParsedExpense> navi = upi.parseLines(naviDroppedRupee, refTime);
+        check("navi dropped rupee count (totals/promos ignored)", 3, navi.size());
+        check("navi row 1 amount", 200.0, navi.get(0).getAmount());
+        check("navi row 1 note", "Swiggy", navi.get(0).getNote());
+        check("navi row 2 amount", 50.0, navi.get(1).getAmount());
+        check("navi row 3 amount", 1250.5, navi.get(2).getAmount());
+
+        // Regression 2: ₹ misread as R, F, €, ?, or detached digit "5 200" / "7 249.00"
+        String misreadSymbols = "Paid to Swiggy   5 200\n"
+                + "20 Dec 2026\n"
+                + "Paid to Zomato   7 249.00\n"
+                + "19 Dec 2026\n"
+                + "Paid to Metro   R60\n"
+                + "18 Dec 2026\n"
+                + "Paid to Uber   €180\n";
+        List<ParsedExpense> misread = upi.parseText(misreadSymbols, refTime);
+        check("misread rupee count", 4, misread.size());
+        check("detached 5 200 -> 200 (not 5200)", 200.0, misread.get(0).getAmount());
+        check("detached 7 249.00 -> 249.0", 249.0, misread.get(1).getAmount());
+        check("R60 -> 60", 60.0, misread.get(2).getAmount());
+        check("€180 -> 180", 180.0, misread.get(3).getAmount());
+
+        // Regression 3: Full-page receipt where ₹200 dropped ₹ AND bigger ID/bank numbers exist
+        List<UpiScreenshotParser.OcrLine> fullPageReceipt = Arrays.asList(
+                new UpiScreenshotParser.OcrLine("Payment Successful", 120, 80, 560, 120),
+                new UpiScreenshotParser.OcrLine("Paid to Tea Stall", 140, 150, 520, 185),
+                new UpiScreenshotParser.OcrLine("200", 240, 220, 440, 310),
+                new UpiScreenshotParser.OcrLine("20 Dec 2026, 5:10 PM", 150, 340, 530, 368),
+                new UpiScreenshotParser.OcrLine("HDFC-5432", 150, 410, 390, 438),
+                new UpiScreenshotParser.OcrLine("Orders 5123", 150, 460, 380, 488),
+                new UpiScreenshotParser.OcrLine("Order ID: 58219", 150, 510, 430, 538),
+                new UpiScreenshotParser.OcrLine("58219", 150, 550, 290, 578),
+                new UpiScreenshotParser.OcrLine("UPI Ref No: 435612345678", 150, 610, 590, 638)
+        );
+        List<ParsedExpense> fp = upi.parseLines(fullPageReceipt, refTime);
+        check("full-page receipt count", 1, fp.size());
+        check("full-page picks hero 200 (not 5432/5123/58219)", 200.0, fp.get(0).getAmount());
+        check("full-page ref id kept", "435612345678", fp.get(0).getReferenceId());
+
+        // Regression 4: Uncomma'd 4+ digit amount is NOT truncated to 3 digits
+        List<ParsedExpense> fourDigit = upi.parseText("Paid ₹2000 to Rent\nPaid ₹12500 to Laptop", refTime);
+        check("four-digit count", 2, fourDigit.size());
+        check("₹2000 not truncated", 2000.0, fourDigit.get(0).getAmount());
+        check("₹12500 not truncated", 12500.0, fourDigit.get(1).getAmount());
+
+        // Regression 5: False-positive guards ("Transfers 5432", "A/c-5421", "080-5234-1234", promos)
+        String noisePage = "Transfers 5432\n"
+                + "Orders 5123\n"
+                + "Offers 500\n"
+                + "HDFC-5432\n"
+                + "A/c-5421\n"
+                + "080-5234-1234\n"
+                + "Get cash loan up to ₹20,00,000\n"
+                + "You earned ₹10 cashback\n";
+        check("noise page produces 0 transactions", 0, upi.parseText(noisePage, refTime).size());
+
+        // Regression 6: Main amount + cashback on the same row picks main amount & keeps PAID status
+        List<ParsedExpense> withCashback = upi.parseText(
+                "Paid to Swiggy  ₹200  Cashback ₹10\n20 Dec 2026\n", refTime);
+        check("cashback row count", 1, withCashback.size());
+        check("cashback row picks 200 not 10", 200.0, withCashback.get(0).getAmount());
+        check("cashback row stays PAID", ParsedExpense.Status.PAID, withCashback.get(0).getStatus());
+
+        // Regression 7: Lone ₹ row immediately above numeric row merges cleanly
+        List<UpiScreenshotParser.OcrLine> splitRupee = Arrays.asList(
+                new UpiScreenshotParser.OcrLine("Payment Successful", 120, 80, 560, 115),
+                new UpiScreenshotParser.OcrLine("Paid to Bakery", 120, 140, 460, 175),
+                new UpiScreenshotParser.OcrLine("₹", 240, 210, 290, 260),
+                new UpiScreenshotParser.OcrLine("200", 280, 300, 440, 370)
+        );
+        List<ParsedExpense> split = upi.parseLines(splitRupee, refTime);
+        check("split rupee count", 1, split.size());
+        check("split rupee amount", 200.0, split.get(0).getAmount());
+
+        // Regression 8: Mixed history where 1 row keeps ₹ and 2 rows dropped ₹
+        List<UpiScreenshotParser.OcrLine> mixedNavi = Arrays.asList(
+                new UpiScreenshotParser.OcrLine("Paid to Swiggy", 40, 120, 310, 156),
+                new UpiScreenshotParser.OcrLine("₹200", 540, 122, 680, 156),
+                new UpiScreenshotParser.OcrLine("20 Dec 2026", 40, 164, 240, 190),
+                new UpiScreenshotParser.OcrLine("Zomato", 40, 240, 220, 276),
+                new UpiScreenshotParser.OcrLine("350", 570, 242, 680, 276),
+                new UpiScreenshotParser.OcrLine("19 Dec 2026", 40, 284, 240, 310),
+                new UpiScreenshotParser.OcrLine("Metro Rail", 40, 360, 250, 396),
+                new UpiScreenshotParser.OcrLine("60", 600, 362, 680, 396)
+        );
+        List<ParsedExpense> mixed = upi.parseLines(mixedNavi, refTime);
+        check("mixed navi count", 3, mixed.size());
+        check("mixed navi row 1", 200.0, mixed.get(0).getAmount());
+        check("mixed navi row 2", 350.0, mixed.get(1).getAmount());
+        check("mixed navi row 3", 60.0, mixed.get(2).getAmount());
+
         System.out.println();
         System.out.println(passed + " passed, " + failed + " failed");
         if (failed > 0) {

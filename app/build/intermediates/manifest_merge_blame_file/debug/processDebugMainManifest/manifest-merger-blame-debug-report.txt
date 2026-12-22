@@ -30,106 +30,106 @@
 18-->[com.google.android.datatransport:transport-backend-cct:2.3.3] C:\Users\Pavan\.gradle\caches\9.8.2\transforms\b086aeb9a8c0b37ab6678529a3b8052e\transformed\transport-backend-cct-2.3.3\AndroidManifest.xml:26:22-64
 19
 20    <application
-20-->D:\java assiginment\SpendWise\app\src\main\AndroidManifest.xml:4:5-51:19
+20-->D:\java_assiginment\SpendWise\app\src\main\AndroidManifest.xml:4:5-51:19
 21        android:allowBackup="true"
-21-->D:\java assiginment\SpendWise\app\src\main\AndroidManifest.xml:5:9-35
+21-->D:\java_assiginment\SpendWise\app\src\main\AndroidManifest.xml:5:9-35
 22        android:appComponentFactory="androidx.core.app.CoreComponentFactory"
 22-->[androidx.core:core:1.9.0] C:\Users\Pavan\.gradle\caches\9.8.2\transforms\f6de9a7bef3891e585a8fa352477cdaf\transformed\core-1.9.0\AndroidManifest.xml:28:18-86
 23        android:debuggable="true"
 24        android:extractNativeLibs="false"
 24-->INJECTED
 25        android:icon="@mipmap/ic_launcher"
-25-->D:\java assiginment\SpendWise\app\src\main\AndroidManifest.xml:6:9-43
+25-->D:\java_assiginment\SpendWise\app\src\main\AndroidManifest.xml:6:9-43
 26        android:label="@string/app_name"
-26-->D:\java assiginment\SpendWise\app\src\main\AndroidManifest.xml:7:9-41
+26-->D:\java_assiginment\SpendWise\app\src\main\AndroidManifest.xml:7:9-41
 27        android:theme="@style/AppTheme" >
-27-->D:\java assiginment\SpendWise\app\src\main\AndroidManifest.xml:8:9-40
+27-->D:\java_assiginment\SpendWise\app\src\main\AndroidManifest.xml:8:9-40
 28        <activity
-28-->D:\java assiginment\SpendWise\app\src\main\AndroidManifest.xml:10:9-18:20
+28-->D:\java_assiginment\SpendWise\app\src\main\AndroidManifest.xml:10:9-18:20
 29            android:name="com.pranith.spendwise.MainActivity"
-29-->D:\java assiginment\SpendWise\app\src\main\AndroidManifest.xml:11:13-41
+29-->D:\java_assiginment\SpendWise\app\src\main\AndroidManifest.xml:11:13-41
 30            android:exported="true"
-30-->D:\java assiginment\SpendWise\app\src\main\AndroidManifest.xml:12:13-36
+30-->D:\java_assiginment\SpendWise\app\src\main\AndroidManifest.xml:12:13-36
 31            android:screenOrientation="portrait" >
-31-->D:\java assiginment\SpendWise\app\src\main\AndroidManifest.xml:13:13-49
+31-->D:\java_assiginment\SpendWise\app\src\main\AndroidManifest.xml:13:13-49
 32            <intent-filter>
-32-->D:\java assiginment\SpendWise\app\src\main\AndroidManifest.xml:14:13-17:29
+32-->D:\java_assiginment\SpendWise\app\src\main\AndroidManifest.xml:14:13-17:29
 33                <action android:name="android.intent.action.MAIN" />
-33-->D:\java assiginment\SpendWise\app\src\main\AndroidManifest.xml:15:17-69
-33-->D:\java assiginment\SpendWise\app\src\main\AndroidManifest.xml:15:25-66
+33-->D:\java_assiginment\SpendWise\app\src\main\AndroidManifest.xml:15:17-69
+33-->D:\java_assiginment\SpendWise\app\src\main\AndroidManifest.xml:15:25-66
 34
 35                <category android:name="android.intent.category.LAUNCHER" />
-35-->D:\java assiginment\SpendWise\app\src\main\AndroidManifest.xml:16:17-77
-35-->D:\java assiginment\SpendWise\app\src\main\AndroidManifest.xml:16:27-74
+35-->D:\java_assiginment\SpendWise\app\src\main\AndroidManifest.xml:16:17-77
+35-->D:\java_assiginment\SpendWise\app\src\main\AndroidManifest.xml:16:27-74
 36            </intent-filter>
 37        </activity>
 38        <activity
-38-->D:\java assiginment\SpendWise\app\src\main\AndroidManifest.xml:20:9-23:58
+38-->D:\java_assiginment\SpendWise\app\src\main\AndroidManifest.xml:20:9-23:58
 39            android:name="com.pranith.spendwise.AddExpenseActivity"
-39-->D:\java assiginment\SpendWise\app\src\main\AndroidManifest.xml:21:13-47
+39-->D:\java_assiginment\SpendWise\app\src\main\AndroidManifest.xml:21:13-47
 40            android:screenOrientation="portrait"
-40-->D:\java assiginment\SpendWise\app\src\main\AndroidManifest.xml:22:13-49
+40-->D:\java_assiginment\SpendWise\app\src\main\AndroidManifest.xml:22:13-49
 41            android:windowSoftInputMode="adjustResize" />
-41-->D:\java assiginment\SpendWise\app\src\main\AndroidManifest.xml:23:13-55
+41-->D:\java_assiginment\SpendWise\app\src\main\AndroidManifest.xml:23:13-55
 42        <activity
-42-->D:\java assiginment\SpendWise\app\src\main\AndroidManifest.xml:25:9-27:52
+42-->D:\java_assiginment\SpendWise\app\src\main\AndroidManifest.xml:25:9-27:52
 43            android:name="com.pranith.spendwise.InsightsActivity"
-43-->D:\java assiginment\SpendWise\app\src\main\AndroidManifest.xml:26:13-45
+43-->D:\java_assiginment\SpendWise\app\src\main\AndroidManifest.xml:26:13-45
 44            android:screenOrientation="portrait" />
-44-->D:\java assiginment\SpendWise\app\src\main\AndroidManifest.xml:27:13-49
+44-->D:\java_assiginment\SpendWise\app\src\main\AndroidManifest.xml:27:13-49
 45        <activity
-45-->D:\java assiginment\SpendWise\app\src\main\AndroidManifest.xml:29:9-50:20
+45-->D:\java_assiginment\SpendWise\app\src\main\AndroidManifest.xml:29:9-50:20
 46            android:name="com.pranith.spendwise.ImportExpensesActivity"
-46-->D:\java assiginment\SpendWise\app\src\main\AndroidManifest.xml:30:13-51
+46-->D:\java_assiginment\SpendWise\app\src\main\AndroidManifest.xml:30:13-51
 47            android:exported="true"
-47-->D:\java assiginment\SpendWise\app\src\main\AndroidManifest.xml:31:13-36
+47-->D:\java_assiginment\SpendWise\app\src\main\AndroidManifest.xml:31:13-36
 48            android:label="@string/import_share_label"
-48-->D:\java assiginment\SpendWise\app\src\main\AndroidManifest.xml:32:13-55
+48-->D:\java_assiginment\SpendWise\app\src\main\AndroidManifest.xml:32:13-55
 49            android:screenOrientation="portrait"
-49-->D:\java assiginment\SpendWise\app\src\main\AndroidManifest.xml:33:13-49
+49-->D:\java_assiginment\SpendWise\app\src\main\AndroidManifest.xml:33:13-49
 50            android:windowSoftInputMode="adjustResize" >
-50-->D:\java assiginment\SpendWise\app\src\main\AndroidManifest.xml:34:13-55
+50-->D:\java_assiginment\SpendWise\app\src\main\AndroidManifest.xml:34:13-55
 51            <intent-filter>
-51-->D:\java assiginment\SpendWise\app\src\main\AndroidManifest.xml:35:13-39:29
+51-->D:\java_assiginment\SpendWise\app\src\main\AndroidManifest.xml:35:13-39:29
 52                <action android:name="android.intent.action.SEND" />
-52-->D:\java assiginment\SpendWise\app\src\main\AndroidManifest.xml:36:17-69
-52-->D:\java assiginment\SpendWise\app\src\main\AndroidManifest.xml:36:25-66
+52-->D:\java_assiginment\SpendWise\app\src\main\AndroidManifest.xml:36:17-69
+52-->D:\java_assiginment\SpendWise\app\src\main\AndroidManifest.xml:36:25-66
 53
 54                <category android:name="android.intent.category.DEFAULT" />
-54-->D:\java assiginment\SpendWise\app\src\main\AndroidManifest.xml:37:17-76
-54-->D:\java assiginment\SpendWise\app\src\main\AndroidManifest.xml:37:27-73
+54-->D:\java_assiginment\SpendWise\app\src\main\AndroidManifest.xml:37:17-76
+54-->D:\java_assiginment\SpendWise\app\src\main\AndroidManifest.xml:37:27-73
 55
 56                <data android:mimeType="image/*" />
-56-->D:\java assiginment\SpendWise\app\src\main\AndroidManifest.xml:38:17-52
-56-->D:\java assiginment\SpendWise\app\src\main\AndroidManifest.xml:38:23-49
+56-->D:\java_assiginment\SpendWise\app\src\main\AndroidManifest.xml:38:17-52
+56-->D:\java_assiginment\SpendWise\app\src\main\AndroidManifest.xml:38:23-49
 57            </intent-filter>
 58            <intent-filter>
-58-->D:\java assiginment\SpendWise\app\src\main\AndroidManifest.xml:40:13-44:29
+58-->D:\java_assiginment\SpendWise\app\src\main\AndroidManifest.xml:40:13-44:29
 59                <action android:name="android.intent.action.SEND_MULTIPLE" />
-59-->D:\java assiginment\SpendWise\app\src\main\AndroidManifest.xml:41:17-78
-59-->D:\java assiginment\SpendWise\app\src\main\AndroidManifest.xml:41:25-75
+59-->D:\java_assiginment\SpendWise\app\src\main\AndroidManifest.xml:41:17-78
+59-->D:\java_assiginment\SpendWise\app\src\main\AndroidManifest.xml:41:25-75
 60
 61                <category android:name="android.intent.category.DEFAULT" />
-61-->D:\java assiginment\SpendWise\app\src\main\AndroidManifest.xml:37:17-76
-61-->D:\java assiginment\SpendWise\app\src\main\AndroidManifest.xml:37:27-73
+61-->D:\java_assiginment\SpendWise\app\src\main\AndroidManifest.xml:37:17-76
+61-->D:\java_assiginment\SpendWise\app\src\main\AndroidManifest.xml:37:27-73
 62
 63                <data android:mimeType="image/*" />
-63-->D:\java assiginment\SpendWise\app\src\main\AndroidManifest.xml:38:17-52
-63-->D:\java assiginment\SpendWise\app\src\main\AndroidManifest.xml:38:23-49
+63-->D:\java_assiginment\SpendWise\app\src\main\AndroidManifest.xml:38:17-52
+63-->D:\java_assiginment\SpendWise\app\src\main\AndroidManifest.xml:38:23-49
 64            </intent-filter>
 65            <intent-filter>
-65-->D:\java assiginment\SpendWise\app\src\main\AndroidManifest.xml:45:13-49:29
+65-->D:\java_assiginment\SpendWise\app\src\main\AndroidManifest.xml:45:13-49:29
 66                <action android:name="android.intent.action.SEND" />
-66-->D:\java assiginment\SpendWise\app\src\main\AndroidManifest.xml:36:17-69
-66-->D:\java assiginment\SpendWise\app\src\main\AndroidManifest.xml:36:25-66
+66-->D:\java_assiginment\SpendWise\app\src\main\AndroidManifest.xml:36:17-69
+66-->D:\java_assiginment\SpendWise\app\src\main\AndroidManifest.xml:36:25-66
 67
 68                <category android:name="android.intent.category.DEFAULT" />
-68-->D:\java assiginment\SpendWise\app\src\main\AndroidManifest.xml:37:17-76
-68-->D:\java assiginment\SpendWise\app\src\main\AndroidManifest.xml:37:27-73
+68-->D:\java_assiginment\SpendWise\app\src\main\AndroidManifest.xml:37:17-76
+68-->D:\java_assiginment\SpendWise\app\src\main\AndroidManifest.xml:37:27-73
 69
 70                <data android:mimeType="text/plain" />
-70-->D:\java assiginment\SpendWise\app\src\main\AndroidManifest.xml:38:17-52
-70-->D:\java assiginment\SpendWise\app\src\main\AndroidManifest.xml:38:23-49
+70-->D:\java_assiginment\SpendWise\app\src\main\AndroidManifest.xml:38:17-52
+70-->D:\java_assiginment\SpendWise\app\src\main\AndroidManifest.xml:38:23-49
 71            </intent-filter>
 72        </activity>
 73
